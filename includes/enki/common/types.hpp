@@ -23,17 +23,17 @@ constexpr int kRingBufferSize = 4;
  * Contains 21 3D points (x, y, z) and per-point confidence.
  */
 struct HandLandmarks {
-    float points[kHandLandmarks * 3];
-    float confidence[kHandLandmarks];
+  float points[kHandLandmarks * 3];
+  float confidence[kHandLandmarks];
 };
 
 /**
  * @brief Bounding box.
  */
 struct BBox {
-    float x, y, width, height;
+  float x, y, width, height;
 };
 
-}
+} // namespace enki
 
 #endif

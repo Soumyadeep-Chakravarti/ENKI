@@ -18,71 +18,69 @@ namespace enki {
  */
 class MockInputProvider : public IInputProvider {
 public:
-    MockInputProvider() = default;
+  MockInputProvider() = default;
 
-    /**
-     * @brief Log mouse movement.
-     * @return ErrorCode::OK.
-     */
-    ErrorCode InjectMouseMove(int delta_x, int delta_y) override;
+  /**
+   * @brief Log mouse movement.
+   * @return ErrorCode::OK.
+   */
+  ErrorCode InjectMouseMove(int delta_x, int delta_y) override;
 
-    /**
-     * @brief Log mouse click.
-     * @return ErrorCode::OK.
-     */
-    ErrorCode InjectMouseClick(bool left, bool right) override;
+  /**
+   * @brief Log mouse click.
+   * @return ErrorCode::OK.
+   */
+  ErrorCode InjectMouseClick(bool left, bool right) override;
 
-    /**
-     * @brief Mark as initialized.
-     * @return true.
-     */
-    bool Initialize() override;
+  /**
+   * @brief Mark as initialized.
+   * @return true.
+   */
+  bool Initialize() override;
 
-    /**
-     * @brief Mark as uninitialized.
-     */
-    void Shutdown() override;
+  /**
+   * @brief Mark as uninitialized.
+   */
+  void Shutdown() override;
 
-    /**
-     * @brief Check initialization state.
-     * @return initialization state.
-     */
-    bool IsInitialized() const override;
+  /**
+   * @brief Check initialization state.
+   * @return initialization state.
+   */
+  bool IsInitialized() const override;
 
 private:
-    bool initialized_ = false;
+  bool initialized_ = false;
 };
 
 ErrorCode MockInputProvider::InjectMouseMove(int delta_x, int delta_y) {
-    if (!initialized_) {
-        return ErrorCode::PROVIDER_NOT_INITIALIZED;
-    }
-    std::cout << "[MOCK INPUT] Mouse move: dx=" << delta_x << ", dy=" << delta_y << "\n";
-    return ErrorCode::OK;
+  if (!initialized_) {
+    return ErrorCode::PROVIDER_NOT_INITIALIZED;
+  }
+  std::cout << "[MOCK INPUT] Mouse move: dx=" << delta_x << ", dy=" << delta_y
+            << "\n";
+  return ErrorCode::OK;
 }
 
 ErrorCode MockInputProvider::InjectMouseClick(bool left, bool right) {
-    if (!initialized_) {
-        return ErrorCode::PROVIDER_NOT_INITIALIZED;
-    }
-    std::cout << "[MOCK INPUT] Click: left=" << left << ", right=" << right << "\n";
-    return ErrorCode::OK;
+  if (!initialized_) {
+    return ErrorCode::PROVIDER_NOT_INITIALIZED;
+  }
+  std::cout << "[MOCK INPUT] Click: left=" << left << ", right=" << right
+            << "\n";
+  return ErrorCode::OK;
 }
 
 bool MockInputProvider::Initialize() {
-    initialized_ = true;
-    std::cout << "[MOCK INPUT] Initialized\n";
-    return true;
+  initialized_ = true;
+  std::cout << "[MOCK INPUT] Initialized\n";
+  return true;
 }
 
-void MockInputProvider::Shutdown() {
-    initialized_ = false;
-}
+void MockInputProvider::Shutdown() { initialized_ = false; }
 
-bool MockInputProvider::IsInitialized() const {
-    return initialized_;
-}
+bool MockInputProvider::IsInitialized() const { return initialized_; }
 
-}
+} // namespace enki
 
 #endif
