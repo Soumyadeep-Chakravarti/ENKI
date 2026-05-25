@@ -1,0 +1,22 @@
+#ifndef ENKI_COMMON_RESULT_HPP
+#define ENKI_COMMON_RESULT_HPP
+
+#include "enki/common/errors.hpp"
+
+namespace enki {
+
+template<typename T>
+struct Result {
+    T value;
+    ErrorCode error;
+    bool ok;
+
+    explicit operator bool() const { return ok; }
+
+    static Result Ok(T v) { return {v, ErrorCode::OK, true}; }
+    static Result Err(ErrorCode e) { return {T{}, e, false}; }
+};
+
+}
+
+#endif

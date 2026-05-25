@@ -1,0 +1,12 @@
+CompileFlags:
+  Add:
+    - "-I"
+    - "$(pwd)/includes"
+    - "-std=c++17"
+    - "-DENABLE_OPENCV"
+
+Includes:
+  - Path: "includes"
+
+Index:
+  Background: No

@@ -1,0 +1,43 @@
+#ifndef ENKI_PROVIDERS_MOCK_VISION_PROVIDER_HPP
+#define ENKI_PROVIDERS_MOCK_VISION_PROVIDER_HPP
+
+#include "enki/providers/ivision_provider.hpp"
+#include "enki/common/result.hpp"
+#include <memory>
+
+namespace enki {
+
+class MockVisionProvider : public IVisionProvider {
+public:
+    MockVisionProvider() = default;
+
+    Result<FramePacket> GetFrame() override {
+        FramePacket packet{};
+        packet.timestamp = 0;
+        packet.frame_id = frame_id_++;
+        packet.hand_count = 0;
+        return Result<FramePacket>::Ok(packet);
+    }
+
+    bool Initialize(const Config& config) override {
+        (void)config;
+        initialized_ = true;
+        return true;
+    }
+
+    void Shutdown() override {
+        initialized_ = false;
+    }
+
+    bool IsInitialized() const override {
+        return initialized_;
+    }
+
+private:
+    bool initialized_ = false;
+    uint32_t frame_id_ = 0;
+};
+
+}
+
+#endif
