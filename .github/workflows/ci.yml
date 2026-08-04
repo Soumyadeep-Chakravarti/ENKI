@@ -11,11 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install deps
-        run: sudo apt-get update && sudo apt-get install -y cmake build-essential libopencv-dev
-      - name: Configure
-        run: mkdir -p build && cmake -B build -S .
+      - name: Install TFLite
+        run: |
+          wget -q https://github.com/nicktajzs/tensorflow-lite-c-api/releases/download/v2.14.0/libtensorflowlite_c.so.zip
+          unzip -q libtensorflowlite_c.so.zip -d /tmp/tflite
+          sudo cp /tmp/tflite/libtensorflowlite_c.so /usr/lib/
+      - name: Check formatting
+        run: cargo fmt --check
       - name: Build
-        run: cmake --build build
+        run: cargo build --release
       - name: Test
-        run: ctest --test-dir build --output-on-failure
+        run: cargo test
+      - name: Clippy
+        run: cargo clippy -- -D warnings

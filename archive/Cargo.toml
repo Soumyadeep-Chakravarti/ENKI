@@ -1,0 +1,45 @@
+[package]
+name = "enki"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "enki"
+path = "src/main.rs"
+
+[dependencies]
+# Camera
+v4l2r = { version = "0.0", optional = true }
+# ML — optional, disabled by default for dev
+tflite = { version = "0.9", optional = true }
+# Input
+uinput = "0.1"
+# Protocol / serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+bincode = "1"
+# Async / threading
+crossbeam-channel = "0.5"
+# CLI / config
+clap = { version = "4", features = ["derive"] }
+env_logger = "0.11"
+log = "0.4"
+# Errors
+thiserror = "2"
+
+[target.'cfg(target_arch = "aarch64")'.dependencies]
+libcamera = { version = "0.7", optional = true }
+
+[features]
+default = ["v4l2r"]
+raspberry-pi = ["libcamera"]
+ml = ["tflite"]
+mock-cam = []
+
+[profile.release]
+lto = true
+opt-level = "z"
+strip = true
+codegen-units = 1
+
+[workspace]
