@@ -2,6 +2,11 @@
 name = "enki"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.95"
+description = "A Linux hand-gesture input pipeline for the Oberon ecosystem."
+repository = "https://github.com/Soumyadeep-Chakravarti/ENKI"
+readme = "README.md"
+license = "MIT"
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }

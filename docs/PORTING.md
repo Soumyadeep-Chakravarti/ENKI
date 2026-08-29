@@ -15,18 +15,19 @@ Reference commit: `c322d2a` (initial C++ source)
 - [ ] State tracking: smooth_x/y, last_x/y, tracking_initialized
 - [ ] Idle counter: increments each frame with no hands, resets on hands
 
-## Subsystem Status
+## Active V2 Status
 
-| Subsystem          | C++ | Rust | Status                                     |
-| ------------------ | --- | ---- | ------------------------------------------ |
-| Orchestrator       | ✅  | ✅   | Done — compiles, runs, idle counting works |
-| V4L2 camera        | ✅  | ⏳   | Not started                                |
-| Mock camera        | ✅  | ✅   | Done                                       |
-| ML pipeline (stub) | ✅  | ✅   | Done                                       |
-| Gesture classifier | ✅  | ⏳   | Stub only                                  |
-| uinput output      | ✅  | ⏳   | Stub only                                  |
-| Oberon socket      | ❌  | ⏳   | New work                                   |
-| Logging output     | ❌  | ✅   | Done — logs mouse events via log::debug    |
-| Config system      | ✅  | ⏳   | Not started                                |
-| Ring buffer        | ✅  | ⏳   | Not started                                |
-| Debug helpers      | ✅  | ⏳   | Not started                                |
+The active root crate currently provides hand-skeleton data types and vector
+geometry only. The orchestrator and mock pipeline listed below belong to the
+archived V1 workspace and are not part of the active build.
+
+| Subsystem          | C++ | Active Rust | Status      |
+| ------------------ | --- | ----------- | ----------- |
+| Hand data model    | ✅  | ✅          | In progress |
+| Orchestrator       | ✅  | ⏳          | Planned     |
+| V4L2 camera        | ✅  | ⏳          | Planned     |
+| ML pipeline        | ✅  | ⏳          | Planned     |
+| Gesture classifier | ✅  | ⏳          | Planned     |
+| uinput output      | ✅  | ⏳          | Planned     |
+| Oberon socket      | ❌  | ⏳          | Planned     |
+| Config system      | ✅  | ⏳          | Planned     |

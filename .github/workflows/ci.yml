@@ -10,17 +10,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Install TFLite
-        run: |
-          wget -q https://github.com/nicktajzs/tensorflow-lite-c-api/releases/download/v2.14.0/libtensorflowlite_c.so.zip
-          unzip -q libtensorflowlite_c.so.zip -d /tmp/tflite
-          sudo cp /tmp/tflite/libtensorflowlite_c.so /usr/lib/
+      - uses: actions/checkout@v5
       - name: Check formatting
         run: cargo fmt --check
       - name: Build
         run: cargo build --release
       - name: Test
-        run: cargo test
+        run: cargo test --all-targets
       - name: Clippy
-        run: cargo clippy -- -D warnings
+        run: cargo clippy --all-targets -- -D warnings
